@@ -45,6 +45,13 @@ pipeline {
     post {
         always {
             junit testResults: 'reports/junit.xml', allowEmptyResults: true
+            allure([
+            includeProperties: false,
+            jdk: '',
+            properties: [],
+            reportBuildPolicy: 'ALWAYS',
+            results: [[path: 'reports/allure-results']]
+        ])
             archiveArtifacts artifacts: 'reports/**, artifacts/**, test-results/**', allowEmptyArchive: true
         }
     }

@@ -34,7 +34,7 @@ pipeline {
                     .venv/bin/python3 -m pytest -v \
                         --html=reports/pytest-report.html \
                         --self-contained-html \
-                        --junitxml=reports/junit.xml
+                        --junitxml=reports/junit.xml\
                         --alluredir=reports/allure-results \
                         --clean-alluredir
                 '''

@@ -1,10 +1,5 @@
 pipeline {
-    agent {
-        docker {
-            image 'python:3.12-bookworm'
-            args '-u root:root'
-        }
-    }
+    agent any
 
     // options {
     //     skipDefaultCheckout(true)

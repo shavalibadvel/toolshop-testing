@@ -25,10 +25,10 @@ pipeline {
                 sh '''
                     which python3
                     python3 --version
-                    python -m venv .venv
-                    .venv/bin/python -m pip install --upgrade pip
-                    .venv/bin/python -m pip install -r requirements.txt
-                    .venv/bin/python -m playwright install --with-deps chromium
+                    python3 -m venv .venv
+                    .venv/bin/python3 -m pip install --upgrade pip
+                    .venv/bin/python3 -m pip install -r requirements.txt
+                    .venv/bin/python3 -m playwright install --with-deps chromium
                 '''
             }
         }
@@ -37,7 +37,7 @@ pipeline {
             steps {
                 sh '''
                     mkdir -p reports
-                    .venv/bin/python -m pytest -v \\
+                    .venv/bin/python3 -m pytest -v \\
                         --html=reports/pytest-report.html \\
                         --self-contained-html \\
                         --junitxml=reports/junit.xml

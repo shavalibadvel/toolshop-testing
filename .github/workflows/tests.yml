@@ -29,7 +29,11 @@ jobs:
         run: python -m playwright install --with-deps chromium
 
       - name: Run tests
-        run: pytest --html=reports/test-report.html --self-contained-html
+        env:
+          PYTHONPATH: .
+        run: |
+          mkdir -p reports
+          pytest --html=reports/test-report.html --self-contained-html
 
       - name: Upload test report and failure artifacts
         if: always()

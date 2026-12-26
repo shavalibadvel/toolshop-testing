@@ -6,6 +6,7 @@ class HomePage:
         self.page = page
         self.search = page.locator('[data-test="search-query"]')
         self.product_names = page.locator('[data-test="product-name"]')
+        self.contact_link = page.locator('[data-test="nav-contact"]')
 
     def open(self, base_url: str):
         self.page.goto(base_url)
@@ -24,3 +25,6 @@ class HomePage:
 
     def products(self):
         return self.product_names
+
+    def open_contact(self):
+        self.contact_link.click()

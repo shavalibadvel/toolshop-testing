@@ -6,12 +6,12 @@ pipeline {
         }
     }
 
-    options {
-        skipDefaultCheckout(true)
-        timestamps()
-        timeout(time: 20, unit: 'MINUTES')
-        buildDiscarder(logRotator(numToKeepStr: '10'))
-    }
+    // options {
+    //     skipDefaultCheckout(true)
+    //     timestamps()
+    //     timeout(time: 20, unit: 'MINUTES')
+    //     buildDiscarder(logRotator(numToKeepStr: '10'))
+    // }
 
     environment {
         PIP_DISABLE_PIP_VERSION_CHECK = '1'

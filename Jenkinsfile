@@ -21,6 +21,7 @@ pipeline {
                     python3 -m venv .venv
                     .venv/bin/python3 -m pip install --upgrade pip
                     .venv/bin/python3 -m pip install -r requirements.txt
+                    .venv/bin/python3 -m pip install allure-pytest
                     .venv/bin/python3 -m playwright install chromium
                 '''
             }
@@ -34,6 +35,8 @@ pipeline {
                         --html=reports/pytest-report.html \
                         --self-contained-html \
                         --junitxml=reports/junit.xml
+                        --alluredir=reports/allure-results \
+                        --clean-alluredir
                 '''
             }
         }
